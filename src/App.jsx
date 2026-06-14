@@ -3,7 +3,8 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
 import "./App.css";
-
+import { Head } from "./components/Head/Head.jsx";
+import Navbar from "./components/Navbar/Navbar.jsx";
 // function App() {
 //   const [count, setCount] = useState(0)
 
@@ -119,18 +120,17 @@ import "./App.css";
 //   )
 // }
 const App = (_) => {
+  const links = [
+       {name: 'Home', url: '/'},
+       {name: 'Profile', url: '/profile'},
+       {name: 'Contact', url: '/contact'},
+       {name: 'About', url: '/about'},
+      ];
   return (
-    <h1
-      style={{
-        background:"linear-gradient(to top right, lime 0%, purple 90%)",
-        height:"90vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      Hello world
-    </h1>
+     <>
+     <Head></Head>
+     <Navbar links={links}></Navbar>
+     </>
   );
 };
 export default App;

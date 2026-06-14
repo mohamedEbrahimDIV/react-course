@@ -1,0 +1,29 @@
+#nav {
+  background: #000000;
+  border-radius: 3vw;
+  margin: 1.5vw;
+  padding: 1.5vw 1.5vw;
+  display: flex;
+  justify-content: flex-start;
+  gap: 3vw;
+  width: fit-content;
+}
+.navBtns{
+    background: #0f0f0f;
+    border-radius: 1.5vw;
+    padding: 1.15vw 1.5vw;
+    font-size: 1.5vw;
+}
+.btnText{
+  background: linear-gradient(to left, #00ffff, #ffd700);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+li:hover{
+  cursor: pointer;
+  background: #1f1f1f;
+}
+li:active{
+  background: #2f2f2f;
+
+}
