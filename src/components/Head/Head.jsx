@@ -1,9 +1,10 @@
 import "./Head.css";
-export const Head = () => {
-  const hName = "Hello world";
+export const Head = ({content}) => {
   return (
     
-      <h1 id="head">{hName}</h1>
+      <h1 id="head">
+        {content}
+      </h1>
     
   );
 };

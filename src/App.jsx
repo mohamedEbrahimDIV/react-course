@@ -2,135 +2,69 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import heroImg from "./assets/hero.png";
-import "./App.css";
+// import "./App.css";
 import { Head } from "./components/Head/Head.jsx";
 import Navbar from "./components/Navbar/Navbar.jsx";
 // function App() {
-//   const [count, setCount] = useState(0)
-
+//   const [name, setName] = useState("Hello world");
+//   const links = [
+//     { name: "Home", url: "/" },
+//     { name: "Profile", url: "/profile" },
+//     { name: "Contact", url: "/contact" },
+//     { name: "About", url: "/about" },
+//   ];
 //   return (
 //     <>
-//       <section id="center">
-//         <div className="hero">
-//           <img src={heroImg} className="base" width="170" height="179" alt="" />
-//           <img src={reactLogo} className="framework" alt="React logo" />
-//           <img src={viteLogo} className="vite" alt="Vite logo" />
-//         </div>
-//         <div>
-//           <h1>Get started</h1>
-//           <p>
-//             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-//           </p>
-//         </div>
-//         <button
-//           type="button"
-//           className="counter"
-//           onClick={() => setCount((count) => count + 1)}
-//         >
-//           Count is {count}
-//         </button>
-//       </section>
-
-//       <div className="ticks"></div>
-
-//       <section id="next-steps">
-//         <div id="docs">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#documentation-icon"></use>
-//           </svg>
-//           <h2>Documentation</h2>
-//           <p>Your questions, answered</p>
-//           <ul>
-//             <li>
-//               <a href="https://vite.dev/" target="_blank">
-//                 <img className="logo" src={viteLogo} alt="" />
-//                 Explore Vite
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://react.dev/" target="_blank">
-//                 <img className="button-icon" src={reactLogo} alt="" />
-//                 Learn more
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//         <div id="social">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#social-icon"></use>
-//           </svg>
-//           <h2>Connect with us</h2>
-//           <p>Join the Vite community</p>
-//           <ul>
-//             <li>
-//               <a href="https://github.com/vitejs/vite" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#github-icon"></use>
-//                 </svg>
-//                 GitHub
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://chat.vite.dev/" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#discord-icon"></use>
-//                 </svg>
-//                 Discord
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://x.com/vite_js" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#x-icon"></use>
-//                 </svg>
-//                 X.com
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://bsky.app/profile/vite.dev" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#bluesky-icon"></use>
-//                 </svg>
-//                 Bluesky
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//       </section>
-
-//       <div className="ticks"></div>
-//       <section id="spacer"></section>
+//       <input placeholder="type a text" value={name} style={{margin:'10px'}} type="text" onChange={(e)=>setName(e.target.value)}/>
+//       <Head content={name}></Head>
+//       <Navbar links={links}>a</Navbar>
+//       <button
+//         onClick={() => {
+//           sayHello("احا");
+//         }}
+//       >
+//         click
+//       </button>
 //     </>
-//   )
+//   );
 // }
-const App = (_) => {
-  const links = [
-       {name: 'Home', url: '/'},
-       {name: 'Profile', url: '/profile'},
-       {name: 'Contact', url: '/contact'},
-       {name: 'About', url: '/about'},
-      ];
+function App() {
+  const [user, setUser] = useState({ userName: "", password: "" });
   return (
-     <>
-     <Head></Head>
-     <Navbar links={links}></Navbar>
-     </>
+    <>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          console.log(user);
+        }}
+      >
+        <label htmlFor="userName">User name</label>
+        <input
+          required
+          type="text"
+          placeholder="Enter your name"
+          name="userName"
+          id="userName"
+          onChange={(e) => {
+            setUser((prev) => ({ ...prev, userName: e.target.value }));
+          }}
+        />
+        <br />
+        <label htmlFor="password">password</label>
+        <input
+          required
+          type="password"
+          placeholder="Enter your password"
+          name="password"
+          id="password"
+          onChange={(e) => {
+            setUser((prev) => ({ ...prev, password: e.target.value }));
+          }}
+        />
+        <br />
+        <button type="submit">Log in</button>
+      </form>
+    </>
   );
-};
+}
 export default App;
