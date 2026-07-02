@@ -1,69 +1,55 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
-// import "./App.css";
-import { Head } from "./components/Head/Head.jsx";
-import Navbar from "./components/Navbar/Navbar.jsx";
-// function App() {
-//   const [name, setName] = useState("Hello world");
-//   const links = [
-//     { name: "Home", url: "/" },
-//     { name: "Profile", url: "/profile" },
-//     { name: "Contact", url: "/contact" },
-//     { name: "About", url: "/about" },
-//   ];
-//   return (
-//     <>
-//       <input placeholder="type a text" value={name} style={{margin:'10px'}} type="text" onChange={(e)=>setName(e.target.value)}/>
-//       <Head content={name}></Head>
-//       <Navbar links={links}>a</Navbar>
-//       <button
-//         onClick={() => {
-//           sayHello("احا");
-//         }}
-//       >
-//         click
-//       </button>
-//     </>
-//   );
-// }
+import PropagateLoader from "react-spinners/PropagateLoader";
+import { useEffect, useState } from "react";
+import "./App.css";
 function App() {
-  const [user, setUser] = useState({ userName: "", password: "" });
+  const [fetchedData, setFetchedData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMassage, setErrorMassage] = useState("");
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch("https://api.thecatapi.com/v1/images/search?limit=10");
+        const data = await res.json();
+        if (res.status === 200) {
+          setFetchedData(data);
+          setLoading(false);
+        } else {
+          setLoading(false);
+          setErrorMassage(":( Error: 404");
+        }
+      } catch (error) {
+        setLoading(false);
+        setErrorMassage(`:( ${String(error)}.`);
+      }
+    };
+    getData();
+  }, []);
   return (
     <>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          console.log(user);
-        }}
-      >
-        <label htmlFor="userName">User name</label>
-        <input
-          required
-          type="text"
-          placeholder="Enter your name"
-          name="userName"
-          id="userName"
-          onChange={(e) => {
-            setUser((prev) => ({ ...prev, userName: e.target.value }));
-          }}
+      <h1>Hello React</h1>
+      {loading && (
+        <PropagateLoader
+          style={{ position: "absolute", left: "50%", bottom: "50%" }}
+          color="#00ff00"
+          size={15}
         />
-        <br />
-        <label htmlFor="password">password</label>
-        <input
-          required
-          type="password"
-          placeholder="Enter your password"
-          name="password"
-          id="password"
-          onChange={(e) => {
-            setUser((prev) => ({ ...prev, password: e.target.value }));
-          }}
-        />
-        <br />
-        <button type="submit">Log in</button>
-      </form>
+      )}
+      {!loading && fetchedData.length === 0 && (
+        <h2 style={{ color: "#990000", fontStyle: "italic" }}>
+          {errorMassage}
+        </h2>
+      )}
+      {!loading && fetchedData.length > 0 && (
+        <h2 style={{ color: "#000099", fontWeight: "bold" }}>Data Found!</h2>
+      )}
+      {fetchedData.map((item) => (
+        <div key={item.id}>
+          <img src={item.url} style={{ width: "200px" }}></img>
+          <br />
+        </div>
+      ))}
+      {/* {JSON.stringify(fetchedData)}  */}
     </>
   );
 }
