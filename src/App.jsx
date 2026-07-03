@@ -1,29 +1,36 @@
 import PropagateLoader from "react-spinners/PropagateLoader";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import "./App.css";
 function App() {
   const [fetchedData, setFetchedData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMassage, setErrorMassage] = useState("");
+  const singleFetch = useRef(true);
   useEffect(() => {
-    const getData = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch("https://api.thecatapi.com/v1/images/search?limit=10");
-        const data = await res.json();
-        if (res.status === 200) {
-          setFetchedData(data);
+    if (singleFetch.current) {
+      singleFetch.current = false;
+      const getData = async () => {
+        try {
+          setLoading(true);
+          const res = await fetch(
+            "https://api.thecatapi.com/v1/images/search?limit=10",
+          );
+          const data = await res.json();
+          if (res.status === 200) {
+            setFetchedData(data);
+            setLoading(false);
+          } else {
+            setLoading(false);
+            setErrorMassage(":( Error: 404");
+          }
+        } catch (error) {
           setLoading(false);
-        } else {
-          setLoading(false);
-          setErrorMassage(":( Error: 404");
+          setErrorMassage(`:( ${String(error)}.`);
         }
-      } catch (error) {
-        setLoading(false);
-        setErrorMassage(`:( ${String(error)}.`);
-      }
-    };
-    getData();
+        console.log("Data Fetched once!");
+      };
+      getData();
+    }
   }, []);
   return (
     <>
