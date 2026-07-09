@@ -13,30 +13,16 @@ function Card({ items }) {
     itemCount,
   } = useContext(productsContext);
   return items.map((item) => (
-    <div
+    <div id = "card"
       key={item.id}
-      style={{
-        border: "1px solid #333",
-        borderRadius: "20px",
-        padding: "10px",
-        margin: "5px",
-        width: "29vw",
-        height: "650px",
-        overflow: "auto",
-        verticalAlign: "top",
-        display: "inline-flex",
-        flexDirection: "column",
-        justifyContent: "space-around",
-        alignItems: "center",
-      }}
     >
       <img
         src={item.image}
         alt={item.title}
-        style={{ height: "200px", objectFit: "contain" }}
+        style={{ height: "170px", objectFit: "contain" }}
       />
-      <h1 style={{ textAlign: "center" }}>{item.title}</h1>
-      <p style={{ font: "italic 30px system-ui" }}>Price: ${item.price}</p>
+      <h1 style={{ textAlign: "center", fontSize:"20px" }}>{item.title}</h1>
+      <p style={{ font: "italic 20px system-ui" }}>Price: ${item.price}</p>
       <Stars item={item}></Stars>
       {currentPage === "home" ? (
         <button

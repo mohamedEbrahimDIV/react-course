@@ -2,10 +2,7 @@ import { useContext } from "react";
 import { productsContext } from "../App";
 import Card from "./Card";
 function Home() {
-  const {
-    products,
-    currentPage,
-  } = useContext(productsContext);
+  const { products, currentPage } = useContext(productsContext);
   return (
     <>
       <div
@@ -17,11 +14,11 @@ function Home() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "10px",
+            gridTemplateColumns: "repeat(auto-fill, minmax(420px, 1fr)",
+            gap: "30px",
           }}
         >
-          <Card items ={products}></Card>
+          <Card items={products}></Card>
         </div>
       </div>
     </>
