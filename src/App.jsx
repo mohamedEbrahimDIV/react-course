@@ -1,76 +1,99 @@
-import PropagateLoader from "react-spinners/PropagateLoader";
-import { useEffect, useState, useRef, createContext } from "react";
-import Child from "./Components/Child";
 import "./App.css";
-export const usernameContext = createContext();
+import { BeatLoader } from "react-spinners";
+import { useEffect, useRef, useState, createContext } from "react";
+import ProductCaller from "./components/ProductCaller";
+import CartIcon from "./assets/cart.svg?react";
+export const productsContext = createContext();
 function App() {
-  const [username, setUserName] = useState("");
+  const [cartCount, setCartCount] = useState(() => {
+    const savedData = localStorage.getItem("cartCount");
+    return savedData ? Number(savedData) : 0;
+  });
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [total, setTotal] = useState(() => {
+    const savedData = localStorage.getItem("total");
+    return savedData ? Number(savedData) : 0;
+  });
+  const notFeched = useRef(true);
+  const [cartItems, setCartItems] = useState(() => {
+    const savedData = localStorage.getItem("cartItems");
+    return savedData ? JSON.parse(savedData) : [];
+  });
+  const [currentPage, setCurrentPage] = useState("home");
+  const [itemCount, setItemCount] = useState(() => {
+    const savedData = localStorage.getItem("itemCount");
+    return savedData ? JSON.parse(savedData) : {};
+  });
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+    localStorage.setItem("total", total);
+    localStorage.setItem("itemCount", JSON.stringify(itemCount));
+    localStorage.setItem("cartCount", cartCount);
+  }, [cartItems, total, cartCount, itemCount]);
+  useEffect(() => {
+    if (notFeched.current) {
+      notFeched.current = false;
+      const fetchData = async () => {
+        try {
+          const response = await fetch("https://fakestoreapi.com/products");
+          const data = await response.json();
+          setProducts(data);
+          setLoading(false);
+        } catch (error) {
+          setLoading(false);
+          console.error("Error fetching data:", error);
+        }
+      };
+      fetchData();
+    }
+  }, []);
   return (
     <>
-      <usernameContext.Provider value={username}>
-        <input style={{position: "absolute", left: "50%",  top: "50%", transform: "translate(-50%, -50%)"}} onChange={(e) => 
-          
-          setUserName(e.target.value)} placeholder="Inter your name" maxLength="20"/>
-        {username && <Child />}
-      </usernameContext.Provider>
+      {loading && (
+        <BeatLoader
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            transform: "translate(-50%, -50%)",
+          }}
+          color="#d4af37"
+          size={40}
+        ></BeatLoader>
+      )}
+      {!loading && products.length > 0 && (
+        <productsContext.Provider
+          value={{
+            products: products,
+            setProducts: setProducts,
+            cartCount: cartCount,
+            setCartCount: setCartCount,
+            cartItems: cartItems,
+            setCartItems: setCartItems,
+            currentPage: currentPage,
+            setCurrentPage: setCurrentPage,
+            total: total,
+            setTotal: setTotal,
+            itemCount: itemCount,
+            setItemCount: setItemCount,
+          }}
+        >
+          <ProductCaller />
+          {currentPage === "home" && (
+            <button
+              id="toCartButton"
+              onClick={() => {
+                setCurrentPage("cart");
+              }}
+            >
+              <CartIcon width="35" height="35" />
+            </button>
+          )}
+        </productsContext.Provider>
+      )}
+      {!loading && products.length === 0 && <p>):Something went Wrong!</p>}
     </>
   );
-  // const [fetchedData, setFetchedData] = useState([]);
-  // const [loading, setLoading] = useState(true);
-  // const [errorMassage, setErrorMassage] = useState("");
-  // const singleFetch = useRef(true);
-  // useEffect(() => {
-  //   if (singleFetch.current) {
-  //     singleFetch.current = false;
-  //     const getData = async () => {
-  //       try {
-  //         setLoading(true);
-  //         const res = await fetch(
-  //           "https://api.thecatapi.com/v1/images/search?limit=10",
-  //         );
-  //         const data = await res.json();
-  //         if (res.status === 200) {
-  //           setFetchedData(data);
-  //           setLoading(false);
-  //         } else {
-  //           setLoading(false);
-  //           setErrorMassage(":( Error: 404");
-  //         }
-  //       } catch (error) {
-  //         setLoading(false);
-  //         setErrorMassage(`:( ${String(error)}.`);
-  //       }
-  //       console.log("Data Fetched once!");
-  //     };
-  //     getData();
-  //   }
-  // }, []);
-  // return (
-  //   <>
-  //     <h1>Hello React</h1>
-  //     {loading && (
-  //       <PropagateLoader
-  //         style={{ position: "absolute", left: "50%", bottom: "50%" }}
-  //         color="#00ff00"
-  //         size={15}
-  //       />
-  //     )}
-  //     {!loading && fetchedData.length === 0 && (
-  //       <h2 style={{ color: "#990000", fontStyle: "italic" }}>
-  //         {errorMassage}
-  //       </h2>
-  //     )}
-  //     {!loading && fetchedData.length > 0 && (
-  //       <h2 style={{ color: "#000099", fontWeight: "bold" }}>Data Found!</h2>
-  //     )}
-  //     {fetchedData.map((item) => (
-  //       <div key={item.id}>
-  //         <img src={item.url} style={{ width: "200px" }}></img>
-  //         <br />
-  //       </div>
-  //     ))}
-  //     {/* {JSON.stringify(fetchedData)}  */}
-  //   </>
-  // );
 }
 export default App;

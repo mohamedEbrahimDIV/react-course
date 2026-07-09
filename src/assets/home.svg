@@ -1,0 +1,9 @@
+<svg viewBox="-2.4 -2.4 28.80 28.80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+  <g id="SVGRepo_iconCarrier">
+    <!-- هذا المسار يمثل جسم المنزل والجزء السفلي -->
+    <path d="M3 12L12 4L21 12M6 10V19.2C6 19.642 6.358 20 6.8 20H17.2C17.642 20 18 19.642 18 19.2V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <!-- هذا المسار يمثل الباب في المنتصف -->
+    <path d="M12 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+</svg>
